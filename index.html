@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronLog - 筋トレを面白く記録しよう</title>
+  <meta name="description" content="IronLogは、筋トレの重量を面白い例えで記録するワークアウトアプリ。ストリーク、バッジ、友達チャレンジで毎日のトレーニングをもっと楽しく。">
+  <!-- OGP -->
+  <meta property="og:title" content="IronLog - 筋トレを面白く記録しよう">
+  <meta property="og:description" content="持ち上げた重量を面白い例えで表示。ストリーク、バッジ、友達チャレンジで毎日のトレーニングをもっと楽しく。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://horibekikaku-maker.github.io/ironlog-docs/">
+  <meta property="og:image" content="https://horibekikaku-maker.github.io/ironlog-docs/og-image.png">
+  <meta property="og:locale" content="ja_JP">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IronLog - 筋トレを面白く記録しよう">
+  <meta name="twitter:description" content="持ち上げた重量を面白い例えで表示。毎日のトレーニングをもっと楽しく。">
+  <meta name="twitter:image" content="https://horibekikaku-maker.github.io/ironlog-docs/og-image.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+      background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
+    }
+    .hero-icon {
+      font-size: 80px;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+    .hero-tagline {
+      font-size: 20px;
+      color: #a78bfa;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+    .hero-description {
+      font-size: 16px;
+      color: #94a3b8;
+      max-width: 480px;
+      margin: 0 auto 40px;
+    }
+
+    /* CTA Buttons */
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .cta-btn-primary {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #ffffff;
+    }
+    .cta-btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
+    /* Features */
+    .features {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .features-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 48px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid #334155;
+      transition: border-color 0.2s;
+    }
+    .feature-card:hover {
+      border-color: #a78bfa;
+    }
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+    .feature-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .feature-desc {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 60px 20px;
+      background: #1e293b;
+    }
+    .how-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 48px;
+    }
+    .steps {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .step-content h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .step-content p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    /* Streak Section */
+    .streak-section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .streak-badge {
+      display: inline-block;
+      background: rgba(251, 146, 60, 0.15);
+      border: 2px solid #fb923c;
+      border-radius: 20px;
+      padding: 12px 28px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fb923c;
+      margin-bottom: 20px;
+    }
+    .streak-section h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .streak-section p {
+      font-size: 16px;
+      color: #94a3b8;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Download CTA */
+    .download-section {
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+    }
+    .download-section h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .download-section p {
+      font-size: 16px;
+      color: #94a3b8;
+      margin-bottom: 32px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 32px 20px;
+      text-align: center;
+      border-top: 1px solid #334155;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+    .footer-links a {
+      color: #64748b;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover {
+      color: #a78bfa;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero-title { font-size: 36px; }
+      .hero-tagline { font-size: 17px; }
+      .features-title, .how-title, .streak-section h2, .download-section h2 { font-size: 24px; }
+      .hero { padding: 60px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-icon">💪</div>
+    <h1 class="hero-title">IronLog</h1>
+    <p class="hero-tagline">筋トレを面白く記録しよう</p>
+    <p class="hero-description">
+      持ち上げた重量を「クマ1頭分」「車1台分」など面白い例えで表示。
+      ストリーク、バッジ、友達チャレンジで毎日のトレーニングがもっと楽しくなる。
+    </p>
+    <div class="cta-buttons">
+      <a href="#download" class="cta-btn cta-btn-primary">App Storeでダウンロード</a>
+      <a href="#download" class="cta-btn cta-btn-secondary">Google Playでダウンロード</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <h2 class="features-title">IronLogの特徴</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🏋️</div>
+        <h3 class="feature-name">かんたん重量記録</h3>
+        <p class="feature-desc">種目・重量・回数・セット数をサクッと入力。週間累計も自動で計算。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🐻</div>
+        <h3 class="feature-name">面白い例え比較</h3>
+        <p class="feature-desc">「今日はクマ1頭分持ち上げた！」累計重量を動物や乗り物で例えて表示。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3 class="feature-name">ストリーク追跡</h3>
+        <p class="feature-desc">連続トレーニング日数を記録。途切れそうなときはリマインダーでお知らせ。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3 class="feature-name">達成バッジ</h3>
+        <p class="feature-desc">41種類のバッジを集めよう。重量マイルストーン、連続記録、トレーニング日数で獲得。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3 class="feature-name">友達チャレンジ</h3>
+        <p class="feature-desc">友達とランキングで競い合い。チャレンジやバトルでモチベーションアップ。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📤</div>
+        <h3 class="feature-name">SNSシェア</h3>
+        <p class="feature-desc">おしゃれなシェア画像を自動生成。トレーニング結果をSNSに投稿しよう。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works">
+    <h2 class="how-title">使い方はかんたん</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>種目を選んで記録</h3>
+          <p>ベンチプレス、スクワットなど種目を選び、重量と回数を入力するだけ。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>面白い結果を見る</h3>
+          <p>「今日はライオン1頭分！」ワークアウト完了時に、楽しい例えとストリークを表示。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>シェアして競う</h3>
+          <p>結果をSNSでシェア。友達を招待してランキングで競い合おう。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Streak -->
+  <section class="streak-section">
+    <div class="streak-badge">🔥 連続トレーニング</div>
+    <h2>毎日の積み重ねを可視化</h2>
+    <p>ストリーク機能で連続トレーニング日数を追跡。途切れそうなときは通知でリマインド。最高記録を目指そう。</p>
+  </section>
+
+  <!-- Download -->
+  <section class="download-section" id="download">
+    <h2>さあ、始めよう</h2>
+    <p>無料で今すぐダウンロード</p>
+    <div class="cta-buttons">
+      <a href="#" class="cta-btn cta-btn-primary">App Store (準備中)</a>
+      <a href="#" class="cta-btn cta-btn-secondary">Google Play (準備中)</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="privacy-policy.html">プライバシーポリシー</a>
+      <a href="terms-of-service.html">利用規約</a>
+    </div>
+    <p class="footer-copy">&copy; 2025 IronLog. All rights reserved.</p>
+  </footer>
+</body>
+</html>
